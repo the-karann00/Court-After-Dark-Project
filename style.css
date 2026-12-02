@@ -1,0 +1,42 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+body { background: #f3f6fb; color: #1b3a63; }
+
+header { background: #1b3a63; color: white; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+header h1 { font-size: 20px; }
+header span { background: #c98b25; padding: 4px 10px; border-radius: 6px; font-size: 12px; }
+
+/* progress bar */
+.progress { display: flex; flex-wrap: wrap; gap: 6px; padding: 14px 20px; background: white; border-bottom: 1px solid #d5deeb; }
+.step { font-size: 12px; padding: 5px 10px; border-radius: 14px; background: #e8eef8; color: #5a6f8f; }
+.step.active { background: #c98b25; color: white; }
+.step.done { background: #d9eddd; color: #2c6b3a; }
+
+main { max-width: 650px; margin: 25px auto; padding: 0 15px; }
+.screen { display: none; background: white; border: 2px solid #1b3a63; border-radius: 14px; padding: 25px; }
+.screen.show { display: block; }
+.screen h2 { margin-bottom: 10px; }
+.screen p { margin-bottom: 15px; line-height: 1.5; }
+
+button { background: #1b3a63; color: white; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-size: 15px; margin: 5px 5px 5px 0; }
+button:hover { background: #2a5290; }
+button.alt { background: #f8e2de; color: #a33; border: 1px solid #e08b6b; }
+button.green { background: #2c8a4a; }
+
+.facility { display: block; width: 100%; text-align: left; background: #e8eef8; color: #1b3a63; border: 1px solid #1b3a63; }
+.facility:hover { background: #c98b25; color: white; }
+
+.rules { background: #fff6e0; border-left: 5px solid #c98b25; padding: 12px; margin-bottom: 15px; border-radius: 6px; }
+.rules li { margin-left: 18px; margin-bottom: 5px; }
+
+.slots { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
+.slot { background: #d9eddd; color: #2c6b3a; border: 1px solid #2c6b3a; padding: 8px 14px; }
+.slot.booked { background: #eee; color: #999; border-color: #ccc; cursor: not-allowed; text-decoration: line-through; }
+.slot.chosen { background: #2c8a4a; color: white; }
+
+label { display: block; margin: 10px 0 4px; font-weight: bold; }
+input { width: 100%; padding: 9px; border: 1px solid #1b3a63; border-radius: 6px; }
+
+.summary { background: #e8eef8; padding: 15px; border-radius: 8px; margin-bottom: 15px; line-height: 1.8; }
+.end { background: #d9eddd; padding: 15px; border-radius: 8px; border: 1px solid #2c6b3a; }
+
+footer { text-align: center; font-size: 12px; color: #667; padding: 25px; }

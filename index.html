@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SportsSlot - Courts After Dark</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>🏀 SportsSlot</h1>
+  <span>INT335 · Design Thinking</span>
+</header>
+
+<div class="progress" id="progress"></div>
+
+<main>
+
+  <!-- 1. START -->
+  <div class="screen show" id="s0">
+    <h2>Welcome to SportsSlot</h2>
+    <p>Find a sports facility and request a slot in a few simple steps. Staff confirmation remains separate.</p>
+    <button onclick="go(1)">START</button>
+  </div>
+
+  <!-- 2. OPEN SPORTSSLOT / CHOOSE FACILITY -->
+  <div class="screen" id="s1">
+    <h2>Choose Facility</h2>
+    <p>Select the facility you want to use:</p>
+    <button class="facility" onclick="pickFacility('Basketball Court')">🏀 Basketball Court</button>
+    <button class="facility" onclick="pickFacility('Badminton Court')">🏸 Badminton Court</button>
+    <button class="facility" onclick="pickFacility('Football Turf')">⚽ Football Turf</button>
+    <button class="facility" onclick="pickFacility('Tennis Court')">🎾 Tennis Court</button>
+  </div>
+
+  <!-- 3. VIEW RULES & EXAMPLE SLOTS -->
+  <div class="screen" id="s2">
+    <h2>Rules & Example Slots</h2>
+    <p>Facility: <b id="facName"></b></p>
+    <div class="rules">
+      <b>Official access / notices</b>
+      <ul>
+        <li>Carry your college ID card.</li>
+        <li>Slots are of 1 hour only.</li>
+        <li>Booking is a request, staff will confirm.</li>
+      </ul>
+    </div>
+    <button onclick="go(3)">Check availability →</button>
+  </div>
+
+  <!-- 4. SLOT AVAILABLE? (DECISION) -->
+  <div class="screen" id="s3">
+    <h2>Slot available?</h2>
+    <p>Green = available, grey = booked. Pick a slot:</p>
+    <div class="slots" id="slotList"></div>
+    <div id="noSlotBox" style="display:none;">
+      <p style="color:#a33;">❌ That slot is not available.</p>
+      <button class="alt" onclick="go(4)">Choose another slot / ask staff</button>
+    </div>
+  </div>
+
+  <!-- NO PATH -->
+  <div class="screen" id="s4">
+    <h2>Choose another slot / ask staff</h2>
+    <p>This slot is unavailable or closed. You can choose another time or contact the facility staff.</p>
+    <p>📞 Facility desk: 0000-000000 (sample)</p>
+    <button onclick="go(3)">← Choose another slot</button>
+    <button class="alt" onclick="go(10)">Contact staff / End</button>
+  </div>
+
+  <!-- 5. ENTER DETAILS -->
+  <div class="screen" id="s5">
+    <h2>Enter Details</h2>
+    <p>Selected: <b id="selInfo"></b></p>
+    <label>Name</label>
+    <input type="text" id="name" placeholder="Your name">
+    <label>Registration number</label>
+    <input type="text" id="reg" placeholder="e.g. 12345678">
+    <label>Number of players</label>
+    <input type="number" id="players" min="1" value="2">
+    <p id="err" style="color:#a33; margin-top:10px;"></p>
+    <button onclick="checkDetails()">Submit request</button>
+  </div>
+
+  <!-- 6. REQUEST SUMMARY -->
+  <div class="screen" id="s6">
+    <h2>Request Summary</h2>
+    <div class="summary" id="summaryBox"></div>
+    <button class="green" onclick="go(7)">Confirm & send</button>
+    <button class="alt" onclick="go(5)">Edit</button>
+  </div>
+
+  <!-- 7. STAFF CONFIRMATION NEEDED -->
+  <div class="screen" id="s7">
+    <h2>Staff / Facility Confirmation Needed</h2>
+    <p>⏳ Your request has been sent. Staff will check and confirm your slot. This is not a final booking yet.</p>
+    <button onclick="go(8)">Continue</button>
+  </div>
+
+  <!-- 8. END -->
+  <div class="screen" id="s8">
+    <h2>Done!</h2>
+    <div class="end">
+      <b>END: User knows next step</b>
+      <p style="margin-top:8px;">Wait for staff confirmation, then visit the facility with your ID card.</p>
+    </div>
+    <br>
+    <button onclick="restart()">Start again</button>
+  </div>
+
+  <!-- END (contact staff path) -->
+  <div class="screen" id="s10">
+    <h2>Done!</h2>
+    <div class="end">
+      <b>END: User knows next step</b>
+      <p style="margin-top:8px;">Please contact the facility staff to find another time.</p>
+    </div>
+    <br>
+    <button onclick="restart()">Start again</button>
+  </div>
+
+</main>
+
+<footer>P19 · COURTS AFTER DARK | CONCEPT PROTOTYPE · VERIFY WITH REAL USERS</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
